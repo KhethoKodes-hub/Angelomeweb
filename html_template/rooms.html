@@ -6,6 +6,56 @@
     <title>Rooms - Angelome Guesthouse</title>
     <link rel="stylesheet" href="./assets/css/main.css">
     <link rel="stylesheet" href="./assets/css/responsive.css">
+    <style>
+        /* Force overlay on offering containers - make text readable */
+        .offering-container {
+            position: relative;
+            isolation: isolate;
+        }
+        
+        /* Dark overlay pseudo-element - ensures text is readable */
+        .offering-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+            z-index: 1;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        
+        /* Ensure all content inside offering containers appears above the overlay */
+        .offering-container > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Make text colors lighter for better contrast */
+        .offering-container .offering-title h3,
+        .offering-container .offering-discount .offering-discount-title,
+        .offering-container .offering-discount .offering-discount-sub-title,
+        .offering-container .offering-cta a,
+        .offering-container .offering-cta i {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .offering-container .offering-title h3.accent-primary {
+            color: #ffffff !important;
+        }
+        
+        .offering-container .offering-cta a {
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .offering-container .offering-cta a:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #ffffff;
+        }
+    </style>
 </head>
 <body>
     <!-- Header Section -->
@@ -505,7 +555,7 @@
                                                     <div class="col">
                                                         <div class="d-flex flex-row align-items-center gspace-2">
                                                             <div class="room-icon"><i class="fa-solid fa-user-group"></i></div>
-                                                            <p class="mb-0">Up to 4 People</p>
+                                                            <p class="mb-0">Up to 2 People</p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -801,7 +851,7 @@
                         </div>
                         <div class="offering-discount">
                             <span class="offering-discount-sub-title">For</span>
-                            <span class="offering-discount-title">Business Stays</span>
+                            <span class="offering-discount-title fw-bold">Business Stays</span>
                         </div>
                         <div class="offering-cta">
                             <a href="#">Learn More</a>
@@ -815,7 +865,7 @@
                         </div>
                         <div class="offering-discount">
                             <span class="offering-discount-sub-title">For</span>
-                            <span class="offering-discount-title">Extended Stays</span>
+                            <span class="offering-discount-title fw-bold">Extended Stays</span>
                         </div>
                         <div class="offering-cta">
                             <a href="#">Learn More</a>
@@ -829,7 +879,7 @@
                         </div>
                         <div class="offering-discount">
                             <span class="offering-discount-sub-title">For</span>
-                            <span class="offering-discount-title">Leisure Travellers</span>
+                            <span class="offering-discount-title fw-bold">Leisure Travellers</span>
                         </div>
                         <div class="offering-cta">
                             <a href="#">Learn More</a>

@@ -6,6 +6,134 @@
     <title>Home - Angelome Guesthouse</title>
     <link rel="stylesheet" href="./assets/css/main.css">
     <link rel="stylesheet" href="./assets/css/responsive.css">
+    <!-- Swiper CSS for carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        /* Force overlay on offering containers - make text readable */
+        .offering-container {
+            position: relative;
+            isolation: isolate;
+        }
+        
+        /* Dark overlay pseudo-element - ensures text is readable */
+        .offering-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+            z-index: 1;
+            pointer-events: none;
+            border-radius: inherit;
+        }
+        
+        /* Ensure all content inside offering containers appears above the overlay */
+        .offering-container > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Make text colors lighter for better contrast */
+        .offering-container .offering-title h3,
+        .offering-container .offering-discount .offering-discount-title,
+        .offering-container .offering-discount .offering-discount-sub-title,
+        .offering-container .offering-cta a,
+        .offering-container .offering-cta i {
+            color: #ffffff !important;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .offering-container .offering-title h3.accent-primary {
+            color: #ffffff !important;
+        }
+        
+        .offering-container .offering-cta a {
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .offering-container .offering-cta a:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #ffffff;
+        }
+
+        /* Hero Carousel Styles */
+        .hero-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-carousel .swiper-slide {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-carousel .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-carousel .swiper-pagination-bullet {
+            background: #ffffff;
+            opacity: 0.6;
+        }
+
+        .hero-carousel .swiper-pagination-bullet-active {
+            background: #d4af37;
+            opacity: 1;
+        }
+
+        .hero-carousel .swiper-button-prev,
+        .hero-carousel .swiper-button-next {
+            color: #ffffff;
+            background: rgba(0,0,0,0.3);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .hero-carousel .swiper-button-prev:hover,
+        .hero-carousel .swiper-button-next:hover {
+            background: rgba(0,0,0,0.6);
+        }
+
+        .hero-carousel .swiper-button-prev:after,
+        .hero-carousel .swiper-button-next:after {
+            font-size: 20px;
+        }
+
+        /* Ensure banner-home has position relative for carousel overlay */
+        .banner-home {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-home .hero-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Dark overlay on carousel images for better text readability */
+        .banner-home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1;
+            pointer-events: none;
+        }
+    </style>
 </head>
 <body>
     <!-- Header Section -->
@@ -32,38 +160,6 @@
                                 <li class="nav-item">
                                     <a class="nav-link" href="./about.html">About</a>
                                 </li>
-                                <!--<li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        Rooms <i class="fa-solid fa-chevron-down"></i>
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="./rooms.html">Rooms</a></li>
-                                        <li><a class="dropdown-item" href="./rooms-detail.html">Room Detail</a></li>
-                                    </ul>
-                                </li>-->
-                                <!--<li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        Pages <i class="fa-solid fa-chevron-down"></i>
-                                    </a>
-                                   <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="./special-offers.html">Special Offers</a></li>
-                                        <li><a class="dropdown-item" href="./staff.html">Staff</a></li>
-                                        <li><a class="dropdown-item" href="./faq.html">FAQs</a></li>
-                                        <li><a class="dropdown-item" href="./404-page.html">404 Page</a></li>
-                                    </ul>
-                                </li>-->
-                                <!--<li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                        aria-expanded="false">
-                                        Blog <i class="fa-solid fa-chevron-down"></i>
-                                    </a>
-                                    <ul class="dropdown-menu">
-                                        <li><a class="dropdown-item" href="./blog.html">Blog Archive</a></li>
-                                        <li><a class="dropdown-item" href="./single-post.html">Single Post</a></li>
-                                    </ul>
-                                </li>-->
                                 <li class="nav-item">
                                     <a class="nav-link" href="./contact.html">Contact Us</a>
                                 </li>
@@ -139,14 +235,28 @@
 
     <!-- Main Section -->
     <main>
-        <!-- Banner Home Section -->
+        <!-- Banner Home Section with Carousel -->
         <section class="section banner-home">
-            <!-- <div class="banner-video-container" id="videoContainer"></div> -->
+            <!-- Carousel Container -->
+            <div class="hero-carousel swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="./assets/images/Angelomeassets/hero4.jpg" alt="Angelome Guesthouse Hero Image 1">
+                    </div>
+                    <div class="swiper-slide">
+                        <img src="./assets/images/Angelomeassets/hero1.jpg" alt="Angelome Guesthouse Hero Image 2">
+                    </div>
+                </div>
+                <!-- Pagination and Navigation -->
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+
             <div class="hero-container">
                 <div class="banner-home-content">
                     <div class="banner-home-title-container">
                         <h1 class="banner-home-title accent-primary animation-box anim-normal anim-delay-sm" data-animation="fade-up">Discover Angelome</h1>
-                        <!--<span class="banner-home-subtitle accent-primary animation-box anim-slow anim-delay-md" data-animation="fade-up">Your Home Away From Home</span>-->
                         <p class="accent-primary">A family-owned guesthouse offering comfortable, affordable, and high-quality accommodation for business and leisure travellers since 2015.</p>
                     </div>
                     <div class="banner-home-cta-container">
@@ -266,560 +376,6 @@
             </div>
         </section>
 
-        <!-- Rooms Section -->
-        <!--
-        <section class="section">
-            <div class="hero-container">
-                <div class="d-flex flex-column gspace-2">
-                    <div class="heading-content-container heading-center">
-                        <div class="sub-heading-icon">
-                            <svg
-                                viewBox="0 0 64 64"
-                                xmlns="http://www.w3.org/2000/svg"
-                                aria-hidden="true"
-                                focusable="false"
-                                >
-                                <g fill="none" stroke="currentColor" stroke-width="2" transform="translate(1 1)">
-                                    <circle cx="31" cy="31" r="31"></circle>
-                                    <path d="M31,57 C16.6,57 5,45.4 5,31"></path>
-                                    <path d="M31,5 C45.4,5 57,16.6 57,31"></path>
-                                    <path d="M31,15 L35.6,24.3 L45.8,25.7 L38.4,33 L40.1,43.1 L31,38.3 L21.9,43.1 L23.6,33 L16.2,25.7 L26.4,24.3 L31,15 Z"></path>
-                                </g>
-                            </svg>
-                        </div>
-                        <span class="sub-heading">Rooms</span>
-                        <h2 class="animation-box anim-normal anim-delay-sm" data-animation="fade-up">Seven Comfortable Rooms Designed for Your Stay</h2>
-                        <p class="heading-excerpt">Each of our seven well-maintained guest rooms is designed to provide a clean, comfortable, and relaxing environment — perfect for short or long-term stays.</p>
-                    </div>
-                    <div class="section-content-spacer"></div>
-                    <div class="d-flex flex-column flex-md-row gspace-0 animation-box anim-normal anim-delay-sm" data-animation="fade-up">
-                        <div class="rooms-tab-container">
-                            <nav class="room-selection">
-                                <button class="tab-nav active" type="button" data-target-room="single">
-                                    <i class="fa-solid fa-arrow-right room-tab-arrow"></i>
-                                    <span class="d-flex flex-column">
-                                        <span class="tab-title">Single Room</span>
-                                        <span class="tab-title-content">(Available)</span>
-                                    </span>
-                                </button>
-                                <button class="tab-nav" type="button" data-target-room="couple">
-                                    <i class="fa-solid fa-arrow-right room-tab-arrow"></i>
-                                    <span class="d-flex flex-column">
-                                        <span class="tab-title">Double Room</span>
-                                        <span class="tab-title-content">(Available)</span>
-                                    </span>
-                                </button>
-                                <button class="tab-nav" type="button" data-target-room="family">
-                                    <i class="fa-solid fa-arrow-right room-tab-arrow"></i>
-                                    <span class="d-flex flex-column">
-                                        <span class="tab-title">Family Room</span>
-                                        <span class="tab-title-content">(Available)</span>
-                                    </span>
-                                </button>
-                                <button class="tab-nav" type="button" data-target-room="standart">
-                                    <i class="fa-solid fa-arrow-right room-tab-arrow"></i>
-                                    <span class="d-flex flex-column">
-                                        <span class="tab-title">Business Room</span>
-                                        <span class="tab-title-content">(Available)</span>
-                                    </span>
-                                </button>
-                                <button class="tab-nav" type="button" data-target-room="deluxe">
-                                    <i class="fa-solid fa-arrow-right room-tab-arrow"></i>
-                                    <span class="d-flex flex-column">
-                                        <span class="tab-title">Deluxe Room</span>
-                                        <span class="tab-title-content">(Available)</span>
-                                    </span>
-                                </button>
-                                <button class="tab-nav" type="button" data-target-room="vip">
-                                    <i class="fa-solid fa-arrow-right room-tab-arrow"></i>
-                                    <span class="d-flex flex-column">
-                                        <span class="tab-title">Long-Stay Room</span>
-                                        <span class="tab-title-content">(Available)</span>
-                                    </span>
-                                </button>
-                            </nav>
-                        </div>
-                        <div class="rooms-tab-content-container">
-                            <div class="container-fluid px-0">
-                                <div class="row row-cols-lg-2 row-cols-1 grid-spacer-2">
-                                    <div class="col">
-                                        <div>
-                                            <div class="image-container room-image active" data-room="single">
-                                                <img src="./assets/images/Angelomeassets/angel3.jpeg" alt="Single Room Image">
-                                            </div>
-                                            <div class="image-container room-image" data-room="couple">
-                                                <img src="./assets/images/Angelomeassets/angel3.jpeg" alt="Double Room Image">
-                                            </div>
-                                            <div class="image-container room-image" data-room="family">
-                                                <img src="./assets/images/Angelomeassets/angel4.jpeg" alt="Family Room Image">
-                                            </div>
-                                            <div class="image-container room-image" data-room="standart">
-                                                <img src="./assets/images/Angelomeassets/angel5.jpeg" alt="Business Room Image">
-                                            </div>
-                                            <div class="image-container room-image" data-room="deluxe">
-                                                <img src="./assets/images/Angelomeassets/angel6.jpeg" alt="Deluxe Room Image">
-                                            </div>
-                                            <div class="image-container room-image" data-room="vip">
-                                                <img src="./assets/images/Angelomeassets/angel7.jpeg" alt="Long-Stay Room Image">
-                                            </div>
-                                        </div>
-                                    </div>
-    
-                                    <div class="col">
-                                        <div class="room-detail active" data-room="single">
-                                            <div class="room-detail-container">
-                                                <h3>Room Overview</h3>
-                                                <p>Our Single Room is ideal for the solo business traveller or contractor visiting the area. Clean, well-maintained, and equipped with everything you need for a comfortable short or extended stay.</p>
-                                                <div class="row row-cols-md-3 row-cols-2 grid-spacer-2">
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-bed"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 Bed</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <svg class="room-icon" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M0 0h4v4H0V0zm0 6h4v4H0V6zm0 6h4v4H0v-4zM6 0h4v4H6V0zm0 6h4v4H6V6zm0 6h4v4H6v-4zm6-12h4v4h-4V0zm0 6h4v4h-4V6zm0 6h4v4h-4v-4z" fill-rule="evenodd"/>
-                                                                </svg>
-                                                            </div>
-                                                            <p class="mb-0">Cosy Size</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-user-group"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 Person</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <h4>Facilities</h4>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-broom accent-color"></i>
-                                                            <p class="mb-0">Daily Housekeeping</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-utensils accent-color"></i>
-                                                            <p class="mb-0">Kitchen Access</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-tree accent-color"></i>
-                                                            <p class="mb-0">Garden Area</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-shield-halved accent-color"></i>
-                                                            <p class="mb-0">Secure Premises</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-headset accent-color"></i>
-                                                            <p class="mb-0">Guest Support</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-bath accent-color"></i>
-                                                            <p class="mb-0">Private Bathroom</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-row align-items-end">
-                                                        <span class="room-price">Contact Us</span>
-                                                        <span class="room-price-detail">/ Night</span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="./rooms-detail.html" class="btn btn-accent">Book Now</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="room-detail" data-room="couple">
-                                            <div class="room-detail-container">
-                                                <h3>Room Overview</h3>
-                                                <p>Our Double Room comfortably accommodates two guests, ideal for travelling colleagues or couples. Enjoy a peaceful, home-like atmosphere in a clean and well-furnished space.</p>
-                                                <div class="row row-cols-md-3 row-cols-2 grid-spacer-2">
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-bed"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 Bed</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <svg class="room-icon" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M0 0h4v4H0V0zm0 6h4v4H0V6zm0 6h4v4H0v-4zM6 0h4v4H6V0zm0 6h4v4H6V6zm0 6h4v4H6v-4zm6-12h4v4h-4V0zm0 6h4v4h-4V6zm0 6h4v4h-4v-4z" fill-rule="evenodd"/>
-                                                                </svg>
-                                                            </div>
-                                                            <p class="mb-0">Spacious</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-user-group"></i>
-                                                            </div>
-                                                            <p class="mb-0">2 People</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <h4>Facilities</h4>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-broom accent-color"></i>
-                                                            <p class="mb-0">Daily Housekeeping</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-utensils accent-color"></i>
-                                                            <p class="mb-0">Kitchen Access</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-tree accent-color"></i>
-                                                            <p class="mb-0">Garden Area</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-shield-halved accent-color"></i>
-                                                            <p class="mb-0">Secure Premises</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-headset accent-color"></i>
-                                                            <p class="mb-0">Guest Support</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-bath accent-color"></i>
-                                                            <p class="mb-0">Private Bathroom</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-row align-items-end">
-                                                        <span class="room-price">Contact Us</span>
-                                                        <span class="room-price-detail">/ Night</span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="./rooms-detail.html" class="btn btn-accent">Book Now</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="room-detail" data-room="family">
-                                            <div class="room-detail-container">
-                                                <h3>Room Overview</h3>
-                                                <p>Our Family Room offers ample space for families and small groups, with comfortable furnishings and a warm atmosphere. Enjoy access to our fully equipped kitchen and beautifully landscaped garden.</p>
-                                                <div class="row row-cols-md-3 row-cols-2 grid-spacer-2">
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-bed"></i>
-                                                            </div>
-                                                            <p class="mb-0">2 Beds</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <svg class="room-icon" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M0 0h4v4H0V0zm0 6h4v4H0V6zm0 6h4v4H0v-4zM6 0h4v4H6V0zm0 6h4v4H6V6zm0 6h4v4H6v-4zm6-12h4v4h-4V0zm0 6h4v4h-4V6zm0 6h4v4h-4v-4z" fill-rule="evenodd"/>
-                                                                </svg>
-                                                            </div>
-                                                            <p class="mb-0">Generous Size</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-user-group"></i>
-                                                            </div>
-                                                            <p class="mb-0">Up to 4 People</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <h4>Facilities</h4>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-broom accent-color"></i>
-                                                            <p class="mb-0">Daily Housekeeping</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-utensils accent-color"></i>
-                                                            <p class="mb-0">Kitchen Access</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-tree accent-color"></i>
-                                                            <p class="mb-0">Garden Area</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-shield-halved accent-color"></i>
-                                                            <p class="mb-0">Secure Premises</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-headset accent-color"></i>
-                                                            <p class="mb-0">Guest Support</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-bath accent-color"></i>
-                                                            <p class="mb-0">Private Bathroom</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-row align-items-end">
-                                                        <span class="room-price">Contact Us</span>
-                                                        <span class="room-price-detail">/ Night</span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="./rooms-detail.html" class="btn btn-accent">Book Now</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="room-detail" data-room="standart">
-                                            <div class="room-detail-container">
-                                                <h3>Room Overview</h3>
-                                                <p>Our Business Room is tailored for the professional traveller. Quiet, clean, and conveniently located for mining sector employees, government officials, and corporate consultants.</p>
-                                                <div class="row row-cols-md-3 row-cols-2 grid-spacer-2">
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-bed"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 Bed</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <svg class="room-icon" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M0 0h4v4H0V0zm0 6h4v4H0V6zm0 6h4v4H0v-4zM6 0h4v4H6V0zm0 6h4v4H6V6zm0 6h4v4H6v-4zm6-12h4v4h-4V0zm0 6h4v4h-4V6zm0 6h4v4h-4v-4z" fill-rule="evenodd"/>
-                                                                </svg>
-                                                            </div>
-                                                            <p class="mb-0">Comfortable Size</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-user-group"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 - 2 People</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <h4>Facilities</h4>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-broom accent-color"></i>
-                                                            <p class="mb-0">Daily Housekeeping</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-utensils accent-color"></i>
-                                                            <p class="mb-0">Kitchen Access</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-tree accent-color"></i>
-                                                            <p class="mb-0">Garden Area</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-shield-halved accent-color"></i>
-                                                            <p class="mb-0">Secure Premises</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-headset accent-color"></i>
-                                                            <p class="mb-0">Guest Support</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-bath accent-color"></i>
-                                                            <p class="mb-0">Private Bathroom</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-row align-items-end">
-                                                        <span class="room-price">Contact Us</span>
-                                                        <span class="room-price-detail">/ Night</span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="./rooms-detail.html" class="btn btn-accent">Book Now</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="room-detail" data-room="deluxe">
-                                            <div class="room-detail-container">
-                                                <h3>Room Overview</h3>
-                                                <p>Our Deluxe Room offers an elevated guesthouse experience with superior furnishings and extra comfort. Enjoy garden views, premium linen, and attentive housekeeping in a peaceful setting.</p>
-                                                <div class="row row-cols-md-3 row-cols-2 grid-spacer-2">
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-bed"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 Bed</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <svg class="room-icon" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M0 0h4v4H0V0zm0 6h4v4H0V6zm0 6h4v4H0v-4zM6 0h4v4H6V0zm0 6h4v4H6V6zm0 6h4v4H6v-4zm6-12h4v4h-4V0zm0 6h4v4h-4V6zm0 6h4v4h-4v-4z" fill-rule="evenodd"/>
-                                                                </svg>
-                                                            </div>
-                                                            <p class="mb-0">Spacious</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-user-group"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 - 2 People</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <h4>Facilities</h4>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-broom accent-color"></i>
-                                                            <p class="mb-0">Daily Housekeeping</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-utensils accent-color"></i>
-                                                            <p class="mb-0">Kitchen Access</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-tree accent-color"></i>
-                                                            <p class="mb-0">Garden Area</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-shield-halved accent-color"></i>
-                                                            <p class="mb-0">Secure Premises</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-headset accent-color"></i>
-                                                            <p class="mb-0">Guest Support</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-bath accent-color"></i>
-                                                            <p class="mb-0">Private Bathroom</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-row align-items-end">
-                                                        <span class="room-price">Contact Us</span>
-                                                        <span class="room-price-detail">/ Night</span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="./rooms-detail.html" class="btn btn-accent">Book Now</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="room-detail" data-room="vip">
-                                            <div class="room-detail-container">
-                                                <h3>Room Overview</h3>
-                                                <p>Our Long-Stay Room is designed for professionals on extended assignments, offering all the comforts of home in a safe, well-managed guesthouse environment. Ideal for monthly or long-term bookings.</p>
-                                                <div class="row row-cols-md-3 row-cols-2 grid-spacer-2">
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-bed"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 Bed</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <svg class="room-icon" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                                                                    <path d="M0 0h4v4H0V0zm0 6h4v4H0V6zm0 6h4v4H0v-4zM6 0h4v4H6V0zm0 6h4v4H6V6zm0 6h4v4H6v-4zm6-12h4v4h-4V0zm0 6h4v4h-4V6zm0 6h4v4h-4v-4z" fill-rule="evenodd"/>
-                                                                </svg>
-                                                            </div>
-                                                            <p class="mb-0">Comfortable Size</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="d-flex flex-row align-items-center gspace-2">
-                                                            <div class="room-icon">
-                                                                <i class="fa-solid fa-user-group"></i>
-                                                            </div>
-                                                            <p class="mb-0">1 - 2 People</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <h4>Facilities</h4>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-broom accent-color"></i>
-                                                            <p class="mb-0">Daily Housekeeping</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-utensils accent-color"></i>
-                                                            <p class="mb-0">Kitchen Access</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-tree accent-color"></i>
-                                                            <p class="mb-0">Garden Area</p>
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column gspace-1">
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-shield-halved accent-color"></i>
-                                                            <p class="mb-0">Secure Premises</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-headset accent-color"></i>
-                                                            <p class="mb-0">Guest Support</p>
-                                                        </div>
-                                                        <div class="d-flex flex-row gspace-1 align-items-center">
-                                                            <i class="fa-solid fa-bath accent-color"></i>
-                                                            <p class="mb-0">Private Bathroom</p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="d-flex flex-column flex-md-row justify-content-between gspace-2">
-                                                    <div class="d-flex flex-row align-items-end">
-                                                        <span class="room-price">Contact Us</span>
-                                                        <span class="room-price-detail">/ Month</span>
-                                                    </div>
-                                                    <div>
-                                                        <a href="./rooms-detail.html" class="btn btn-accent">Book Now</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>                      
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        -->
-
         <!-- Booking CTA Section -->
         <section class="section booking-cta-banner">
             <div class="hero-container">
@@ -865,7 +421,7 @@
                         </div>
                         <div class="offering-discount">
                             <span class="offering-discount-sub-title">For</span>
-                            <span class="offering-discount-title">Business Stays</span>
+                            <span class="offering-discount-title fw-bold">Business Stays</span>
                         </div>
                         <div class="offering-cta">
                             <a href="#">Learn More</a>
@@ -879,7 +435,7 @@
                         </div>
                         <div class="offering-discount">
                             <span class="offering-discount-sub-title">For</span>
-                            <span class="offering-discount-title">Extended Stays</span>
+                            <span class="offering-discount-title fw-bold">Extended Stays</span>
                         </div>
                         <div class="offering-cta">
                             <a href="#">Learn More</a>
@@ -893,7 +449,7 @@
                         </div>
                         <div class="offering-discount">
                             <span class="offering-discount-sub-title">For</span>
-                            <span class="offering-discount-title">Leisure Travellers</span>
+                            <span class="offering-discount-title fw-bold">Leisure Travellers</span>
                         </div>
                         <div class="offering-cta">
                             <a href="#">Learn More</a>
@@ -1247,7 +803,7 @@
                                 <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
                                     <div class="accordion-body">
                                         <p>
-                                            Yes, guests have access to a fully equipped kitchen for preparing meals. This makes Angelome Guesthouse an especially practical and cost-effective option for long-stay guests.
+                                            Yes, guests have access to a communal kitchen where you are welcome to prepare your own meals. This makes Angelome Guesthouse an especially practical and cost-effective option for long-stay guests. If you would prefer not to cook, meals can be arranged at an extra charge: Breakfast (R120), Lunch (R200), and Dinner (R250).
                                         </p>
                                     </div>
                                 </div>
@@ -1280,6 +836,70 @@
                                     <div class="accordion-body">
                                         <p>
                                             Yes, secure on-site parking is available for guests staying at Angelome Guesthouse. Please let us know your requirements when making a reservation.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq9" aria-expanded="false"
+                                        aria-controls="faq9">
+                                        How many guests can stay in a room?
+                                    </button>
+                                </h2>
+                                <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Each room at Angelome Guesthouse accommodates a maximum of 2 guests.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq10" aria-expanded="false"
+                                        aria-controls="faq10">
+                                        What are your room rates?
+                                    </button>
+                                </h2>
+                                <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Our Standard Room with a double bed is available anytime at R900 per night. Our other room types are available on request — please contact us to check availability and rates for your preferred dates.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq11" aria-expanded="false"
+                                        aria-controls="faq11">
+                                        Do you have a swimming pool?
+                                    </button>
+                                </h2>
+                                <div id="faq11" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
+                                    <div class="accordion-body">
+                                        <p>
+                                            We do not have a swimming pool. However, guests are welcome to relax in our landscaped garden and outside seating area.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#faq12" aria-expanded="false"
+                                        aria-controls="faq12">
+                                        Are pets allowed?
+                                    </button>
+                                </h2>
+                                <div id="faq12" class="accordion-collapse collapse" data-bs-parent="#faqAccordion1">
+                                    <div class="accordion-body">
+                                        <p>
+                                            Unfortunately, no pets are allowed at Angelome Guesthouse.
                                         </p>
                                     </div>
                                 </div>
@@ -1324,7 +944,7 @@
                                         </div>
                                         <div class="d-flex flex-column gspace-1">
                                             <h5>Phone Number</h5>
-                                            <p class="m-0">Contact Us to Enquire</p>
+                                            <p class="m-0">072 849 1044</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1386,13 +1006,13 @@
                                 <li>
                                     <div class="footer-info-item">
                                         <i class="fa-solid fa-location-dot footer-info-icon"></i>
-                                        <p class="footer-info-text">Angelome Guesthouse, South Africa</p>
+                                        <p class="footer-info-text">8 Jasmyn Street, Kuruman, 8460, Northern Cape,  South Africa</p>
                                     </div>
                                 </li>
                                 <li>
                                     <div class="footer-info-item">
                                         <i class="fa-solid fa-phone-volume footer-info-icon"></i>
-                                        <p class="footer-info-text">Contact Us to Enquire</p>
+                                        <p class="footer-info-text">072 849 1044</p>
                                     </div>
                                 </li>
                                 <li>
@@ -1403,11 +1023,12 @@
                                 </li>
                             </ul>
                             <div class="d-flex flex-row align-items-center gspace-1">
-                                <a href="#" class="footer-icon">
+                                <a href="https://www.facebook.com/profile.php?id=61566963610967" class="footer-icon">
                                     <i class="fa-brands fa-facebook-f"></i>
                                 </a>
-                                <a href="#" class="footer-icon">
-                                    <i class="fa-brands fa-instagram"></i>
+                               
+                                <a href="https://www.tiktok.com/@angelomeguesthouse" class="footer-icon" target="_blank" rel="noopener noreferrer">
+                                    <i class="fa-brands fa-tiktok"></i>
                                 </a>
                             </div>
                         </div>
@@ -1430,7 +1051,7 @@
         </section>
     </footer>
 
-    <!-- Script -->
+    <!-- Scripts -->
     <script src="./assets/js/vendor/jquery.min.js"></script>
     <script src="./assets/js/vendor/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/vendor/flatpickr.min.js"></script>
@@ -1438,6 +1059,30 @@
     <script src="./assets/js/vendor/odometer.js"></script>
     <script src="./assets/js/vendor/isotope.pkgd.min.js"></script>
     <script src="./assets/js/vendor/fslightbox.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Hero Carousel
+        const heroSwiper = new Swiper('.hero-carousel', {
+            loop: true,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+        });
+    </script>
     <script src="./assets/js/banner.js"></script>
     <script src="./assets/js/submit-form.js"></script>
     <script src="./assets/js/swiper-script.js"></script>
